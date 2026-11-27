@@ -26,7 +26,7 @@ def normalise(values: Sequence[float]) -> list[float]:
 
 
 def chunked(items: Sequence[float], size: int) -> list[list[float]]:
-    """Split {items} into consecutive chunks of length {size}. The final chunk may be shorter.
+    """Split items into consecutive chunks of length size. The final chunk may be shorter.
     Raises:
         InvalidInputError: if size is not a positive integer.
         EmptyInputError: if items are empty."""

@@ -6,7 +6,7 @@ class MLKitError(Exception):
 
 
 class InvalidInputError(MLKitError):
-    """Raise when an input fails validation."""
+    """Raised when an input fails validation."""
 
 
 class EmptyInputError(InvalidInputError):

@@ -70,7 +70,7 @@ def recall(y_true: Sequence[int], y_pred: Sequence[int], *, positive_label: int 
     """Of everything actually positive, how many were caught.
     Returns 0.0 when there are no actual positives."""
 
-    t = _as_int_array("y_true", y_pred)
+    t = _as_int_array("y_true", y_true)
     p = _as_int_array("y_pred", y_pred)
     _check_same_length(t, p)
 

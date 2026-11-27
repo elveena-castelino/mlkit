@@ -20,7 +20,7 @@ class TestAccuracy:
         with pytest.raises(EmptyInputError):
             accuracy([], [])
 
-    def test_length_mismatch_raises(self):
+    def test_dtype_mismatch_raises(self):
         with pytest.raises(InvalidInputError):
             accuracy([1.0, 0.0], [1, 0])
 

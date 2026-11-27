@@ -15,7 +15,7 @@ dependencies = ["numpy", "pyyaml"]
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "pytest-mock", "hypothesis", "ruff", "mypy", "pre-commit"]
 
-[toll.hatch.build.targets.wheel]
+[tool.hatch.build.targets.wheel]
 packages = ["src/mlkit"]
 
 [tool.ruff]
