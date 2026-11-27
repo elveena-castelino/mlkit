@@ -22,8 +22,13 @@ packages = ["src/mlkit"]
 line-length = 100
 
 [tool.mypy]
+python_version = "3.12"
 strict = true
 files = ["src/mlkit"]
+
+[[tool.mypy.overrides]]
+module = "numpy.*"
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
