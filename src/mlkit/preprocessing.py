@@ -136,8 +136,7 @@ def standardise(
 
         if m.shape != (Xa.shape[1],) or s.shape != (Xa.shape[1],):
             raise InvalidInputError(
-                f"mean and std must each have {Xa.shape[1]} values, "
-                f"got {m.shape} and {s.shape}."
+                f"mean and std must each have {Xa.shape[1]} values, got {m.shape} and {s.shape}."
             )
 
         if np.any(s == 0):
@@ -185,8 +184,7 @@ def min_max_scale(
 
         if lo.shape != (Xa.shape[1],) or hi.shape != (Xa.shape[1],):
             raise InvalidInputError(
-                f"min_ and max_ must each have {Xa.shape[1]} values, "
-                f"got {lo.shape} and {hi.shape}."
+                f"min_ and max_ must each have {Xa.shape[1]} values, got {lo.shape} and {hi.shape}."
             )
 
         if np.any(hi == lo):

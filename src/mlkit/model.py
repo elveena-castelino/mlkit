@@ -99,12 +99,12 @@ def knn_predict(
 
     if Xtr.shape[0] != ytr.shape[0]:
         raise InvalidInputError(
-            f"length mismatch: X_train has {Xtr.shape[0]} rows, " f"y_train has {ytr.shape[0]}"
+            f"length mismatch: X_train has {Xtr.shape[0]} rows, y_train has {ytr.shape[0]}"
         )
 
     if Xtr.shape[1] != Xte.shape[1]:
         raise InvalidInputError(
-            f"column mismatch: X_train has {Xtr.shape[1]} columns, " f"X_test has {Xte.shape[1]}"
+            f"column mismatch: X_train has {Xtr.shape[1]} columns, X_test has {Xte.shape[1]}"
         )
 
     if k > Xtr.shape[0]:
