@@ -11,9 +11,10 @@ import numpy.typing as npt
 from mlkit.exceptions import EmptyInputError, InvalidInputError
 
 IntArray: TypeAlias = npt.NDArray[np.int_]
+IntLike: TypeAlias = Sequence[int] | npt.NDArray[np.int_]
 
 
-def _as_int_array(name: str, values: Sequence[int]) -> IntArray:
+def _as_int_array(name: str, values: IntLike) -> IntArray:
     """Convert values to a 1D int array, raising on bad input."""
     if len(values) == 0:
         raise EmptyInputError(f"{name} is empty")
@@ -37,7 +38,7 @@ def _check_same_length(y_true: IntArray, y_pred: IntArray) -> None:
         )
 
 
-def accuracy(y_true: Sequence[int], y_pred: Sequence[int]) -> float:
+def accuracy(y_true: IntLike, y_pred: IntLike) -> float:
     """Fraction of predictions that match the truth.
     Returns a float in [0,1]."""
 
@@ -48,7 +49,7 @@ def accuracy(y_true: Sequence[int], y_pred: Sequence[int]) -> float:
     return float(np.mean(t == p))
 
 
-def precision(y_true: Sequence[int], y_pred: Sequence[int], *, positive_label: int = 1) -> float:
+def precision(y_true: IntLike, y_pred: IntLike, *, positive_label: int = 1) -> float:
     """Of everything predicted positive, how many were actually positive.
     Returns 0.0 when nothing was predicted positive."""
 
@@ -66,7 +67,7 @@ def precision(y_true: Sequence[int], y_pred: Sequence[int], *, positive_label: i
     return float(true_pos / n_predicted_pos)
 
 
-def recall(y_true: Sequence[int], y_pred: Sequence[int], *, positive_label: int = 1) -> float:
+def recall(y_true: IntLike, y_pred: IntLike, *, positive_label: int = 1) -> float:
     """Of everything actually positive, how many were caught.
     Returns 0.0 when there are no actual positives."""
 
@@ -84,7 +85,7 @@ def recall(y_true: Sequence[int], y_pred: Sequence[int], *, positive_label: int 
     return float(np.sum(true_pos)) / float(n_actual_pos)
 
 
-def f1(y_true: Sequence[int], y_pred: Sequence[int], *, positive_label: int = 1) -> float:
+def f1(y_true: IntLike, y_pred: IntLike, *, positive_label: int = 1) -> float:
     """Harmonic mean of precision and recall.
     Returns 0.0 when precision and recall are both 0."""
 

@@ -20,9 +20,10 @@ import numpy.typing as npt
 from mlkit.exceptions import EmptyInputError, InvalidInputError
 
 FloatArray: TypeAlias = npt.NDArray[np.float64]
+ArrayLike: TypeAlias = Sequence[Sequence[float]] | npt.NDArray[np.float64]
 
 
-def _as_2d_float(name: str, X: Sequence[Sequence[float]]) -> FloatArray:
+def _as_2d_float(name: str, X: ArrayLike) -> FloatArray:
     """Convert to a 2D float array, raising on bad input."""
     if len(X) == 0:
         raise EmptyInputError(f"{name} is empty")
@@ -39,8 +40,8 @@ def _as_2d_float(name: str, X: Sequence[Sequence[float]]) -> FloatArray:
 
 
 def train_test_split(
-    X: Sequence[Sequence[float]],
-    y: Sequence[int],
+    X: ArrayLike,
+    y: Sequence[int] | npt.NDArray[np.int_],
     *,
     test_size: float = 0.2,
     seed: int | None = None,
@@ -89,7 +90,7 @@ def train_test_split(
 
 
 def standardise(
-    X: Sequence[Sequence[float]],
+    X: ArrayLike,
     *,
     mean: FloatArray | None = None,
     std: FloatArray | None = None,
@@ -146,7 +147,7 @@ def standardise(
 
 
 def min_max_scale(
-    X: Sequence[Sequence[float]],
+    X: ArrayLike,
     *,
     min_: FloatArray | None = None,
     max_: FloatArray | None = None,

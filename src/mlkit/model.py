@@ -21,9 +21,10 @@ from mlkit.utils import chunked
 
 FloatArray: TypeAlias = npt.NDArray[np.float64]
 IntArray: TypeAlias = npt.NDArray[np.int_]
+ArrayLike: TypeAlias = Sequence[Sequence[float]] | npt.NDArray[np.float64]
 
 
-def _as_2d_float(name: str, X: Sequence[Sequence[float]]) -> FloatArray:
+def _as_2d_float(name: str, X: ArrayLike) -> FloatArray:
     """Convert to a 2D float array, raising on bad input."""
     if len(X) == 0:
         raise EmptyInputError(f"{name} is empty")
@@ -52,9 +53,9 @@ def _squared_distances(a: FloatArray, b: FloatArray) -> FloatArray:
 
 
 def knn_predict(
-    X_train: Sequence[Sequence[float]],
-    y_train: Sequence[int],
-    X_test: Sequence[Sequence[float]],
+    X_train: ArrayLike,
+    y_train: Sequence[int] | npt.NDArray[np.int_],
+    X_test: ArrayLike,
     *,
     k: int = 3,
     chunk_size: int = 256,
@@ -136,7 +137,7 @@ def knn_predict(
 
 
 def kmeans(
-    X: Sequence[Sequence[float]],
+    X: ArrayLike,
     *,
     k: int = 3,
     max_iter: int = 100,
