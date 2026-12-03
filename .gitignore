@@ -1,10 +1,19 @@
-.venv/
+# Python
 __pycache__/
-*.pyc
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-dist/
-build/
+*.py[cod]
 *.egg-info/
-# uv.lock
+.venv/
+build/
+dist/
+
+# Testing
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+Thumbs.db
