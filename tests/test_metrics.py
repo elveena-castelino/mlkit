@@ -62,3 +62,23 @@ class TestF1:
 
     def test_zero_when_both_zero(self):
         assert f1([1, 0], [0, 1]) == 0.0
+
+
+class TestInputValidation:
+    """Direct tests for the shared _as_int_array guards."""
+
+    def test_2d_input_raises(self):
+        with pytest.raises(InvalidInputError, match="must be 1D"):
+            accuracy([[1, 0], [1, 0]], [1, 0])
+
+    def test_2d_input_raises_on_y_pred(self):
+        with pytest.raises(InvalidInputError, match="must be 1D"):
+            accuracy([1, 0], [[1, 0], [1, 0]])
+
+    def test_float_dtype_raises_on_y_pred(self):
+        with pytest.raises(InvalidInputError, match="must contain integers"):
+            accuracy([1, 0], [1.0, 0.0])
+
+    def test_length_mismatch_raises(self):
+        with pytest.raises(InvalidInputError, match="length mismatch"):
+            accuracy([1, 0, 1], [1, 0])
