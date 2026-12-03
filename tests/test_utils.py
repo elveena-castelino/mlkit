@@ -5,7 +5,6 @@ import pytest
 from mlkit.exceptions import EmptyInputError, InvalidInputError
 from mlkit.utils import chunked, normalise, normalize
 
-
 # normalise / normalize
 
 

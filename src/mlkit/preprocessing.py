@@ -74,8 +74,8 @@ def train_test_split(
     if Xa.shape[0] != ya.shape[0]:
         raise InvalidInputError(f"length mismatch: X has {Xa.shape[0]} rows, y has {ya.shape[0]}")
 
-    n = Xa.shape[0]
-    n_test = int(round(n * test_size))
+    n = int(Xa.shape[0])
+    n_test = round(n * test_size)
 
     if n_test == 0 or n_test == n:
         raise InvalidInputError(f"test_size={test_size} on {n} samples gives an empty split.")

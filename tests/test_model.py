@@ -175,7 +175,7 @@ class TestKmeans:
     def test_two_well_separated_clusters(self):
         X = [[0.0], [0.1], [0.2], [10.0], [10.1], [10.2]]
 
-        labels, centroids, inertia = kmeans(X, k=2, seed=0)
+        labels, centroids, _inertia = kmeans(X, k=2, seed=0)
 
         assert labels[:3].tolist() == [labels[0]] * 3
         assert labels[3:].tolist() == [labels[3]] * 3

@@ -162,7 +162,7 @@ class TestNoLeakage:
         X = [[float(i)] for i in range(10)] + [[100.0 + i] for i in range(10)]
         y = [0] * 10 + [1] * 10
 
-        X_train, X_test, _, _ = train_test_split(X, y, test_size=0.5, seed=0)
+        _X_train, X_test, _, _ = train_test_split(X, y, test_size=0.5, seed=0)
 
         _, mean, std = standardise(X)
         scaled_test, _, _ = standardise(X_test, mean=mean, std=std)
