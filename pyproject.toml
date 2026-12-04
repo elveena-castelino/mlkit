@@ -7,13 +7,17 @@ name = "mlkit"
 version = "0.1.0"
 description = "Small, tested ML utilities."
 readme = "README.md"
-requires-python = ">=3.11"
-license = "MIT"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
 authors = [{name = "Elveena"}]
 dependencies = ["numpy", "pyyaml"]
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "pytest-mock", "hypothesis", "ruff", "mypy", "pre-commit"]
+
+[project.urls]
+Homepage = "https://github.com/elveena-castelino/mlkit"
+Issues = "https://github.com/elveena-castelino/mlkit/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mlkit"]
@@ -28,8 +32,8 @@ files = ["src/mlkit"]
 
 [[tool.mypy.overrides]]
 module = "numpy.*"
-ignore_missing_imports = true
+follow_untyped_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=mlkit --cov-report=term-missing --cov-fail-under=85"
+addopts = "--cov=src/mlkit --cov-report=term-missing --cov-fail-under=85"
