@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Sequence
-from typing import TypeAlias
 
 import numpy as np
 import numpy.typing as npt
@@ -19,9 +18,9 @@ import numpy.typing as npt
 from mlkit.exceptions import EmptyInputError, InvalidInputError
 from mlkit.utils import chunked
 
-FloatArray: TypeAlias = npt.NDArray[np.float64]
-IntArray: TypeAlias = npt.NDArray[np.int_]
-ArrayLike: TypeAlias = Sequence[Sequence[float]] | npt.NDArray[np.float64]
+type FloatArray = npt.NDArray[np.float64]
+type IntArray = npt.NDArray[np.int_]
+type ArrayLike = Sequence[Sequence[float]] | npt.NDArray[np.float64]
 
 
 def _as_2d_float(name: str, X: ArrayLike) -> FloatArray:

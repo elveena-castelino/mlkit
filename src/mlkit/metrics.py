@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import TypeAlias
 
 import numpy as np
 import numpy.typing as npt
 
 from mlkit.exceptions import EmptyInputError, InvalidInputError
 
-IntArray: TypeAlias = npt.NDArray[np.int_]
-IntLike: TypeAlias = Sequence[int] | npt.NDArray[np.int_]
+type IntArray = npt.NDArray[np.int_]
+type IntLike = Sequence[int] | npt.NDArray[np.int_]
 
 
 def _as_int_array(name: str, values: IntLike) -> IntArray:

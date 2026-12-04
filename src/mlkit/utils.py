@@ -34,7 +34,7 @@ def normalise(values: Sequence[float]) -> list[float]:
 normalize = normalise
 
 
-def _batches(items: Iterable[T], size: int) -> Iterator[list[T]]:
+def _batches[T](items: Iterable[T], size: int) -> Iterator[list[T]]:
     """Inner generator: yield consecutive chunks of length size."""
     batch: list[T] = []
     for item in items:
@@ -47,7 +47,7 @@ def _batches(items: Iterable[T], size: int) -> Iterator[list[T]]:
         yield batch
 
 
-def chunked(items: Iterable[T], size: int) -> Iterator[list[T]]:
+def chunked[T](items: Iterable[T], size: int) -> Iterator[list[T]]:
     """Yield consecutive chunks of length size. The final chunk may be shorter.
 
     Validates size eagerly (at call time), then streams items lazily.

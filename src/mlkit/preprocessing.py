@@ -12,15 +12,15 @@ fit on train, apply to test.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Any, TypeAlias
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
 
 from mlkit.exceptions import EmptyInputError, InvalidInputError
 
-FloatArray: TypeAlias = npt.NDArray[np.float64]
-ArrayLike: TypeAlias = Sequence[Sequence[float]] | npt.NDArray[np.float64]
+type FloatArray = npt.NDArray[np.float64]
+type ArrayLike = Sequence[Sequence[float]] | npt.NDArray[np.float64]
 
 
 def _as_2d_float(name: str, X: ArrayLike) -> FloatArray:
