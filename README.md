@@ -6,7 +6,7 @@
 
 ## What it does:
 - **Preprocessing:** train/test splitting, z-score standardisation, min-max scaling and one-hot encoding.
-- **Metrics:** accuracy, precision, recall and macro F1, with explicit handling of degenerate cases.
+- **Metrics:** accuracy, precision, recall and F1 (binary, positive label = 1), with explicit handling of degenerate cases.
 - **Models:** k-nearest neighbours (chunked, so the distance matrix never blows up) and k-means clustering.
 - **Pipeline:** `train_knn_classifier` chains split -> scale -> fit -> score, in the only order that doesn't leak.
 
@@ -21,7 +21,7 @@ source .venv/bin/activate       # macOS / Linux
 pip install -e ".[dev]"
 ```
 
-> Requires Python 3.11 or newer
+> Requires Python 3.12 or newer
 
 ## Development:
 
