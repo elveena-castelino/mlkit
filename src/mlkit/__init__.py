@@ -16,34 +16,27 @@ from .exceptions import EmptyInputError, InvalidInputError, MLKitError
 from .metrics import accuracy, f1, precision, recall
 from .model import kmeans, knn_predict
 from .pipeline import KnnResult, train_knn_classifier
-from .preprocessing import min_max_scale, one_hot_encode, train_test_split, standardise
+from .preprocessing import min_max_scale, one_hot_encode, standardise, train_test_split
 from .utils import chunked
 
 __version__ = "0.1.0"
 
 __all__ = [
-    # version
-    "__version__",
-    # exceptions
-    "MLKitError",
     "EmptyInputError",
     "InvalidInputError",
-    # utilities
+    "KnnResult",
+    "MLKitError",
+    "__version__",
+    "accuracy",
     "chunked",
-    # preprocessing
-    "train_test_split",
-    "standardise",
+    "f1",
+    "kmeans",
+    "knn_predict",
     "min_max_scale",
     "one_hot_encode",
-    # metrics
-    "accuracy",
     "precision",
     "recall",
-    "f1",
-    # models
-    "knn_predict",
-    "kmeans",
-    # pipeline
+    "standardise",
     "train_knn_classifier",
-    "KnnResult",
+    "train_test_split",
 ]
